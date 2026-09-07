@@ -104,7 +104,7 @@
             <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2Zm5.6 14.2c-.2.6-1.2 1.1-1.7 1.2-.4.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.7-1.2-4.5-3.9-4.6-4.1-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-1.9.9-2.2.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.3 0 .5l-.4.5-.3.3c-.1.1-.2.3-.1.5.1.2.6 1 1.3 1.6.9.8 1.6 1 1.8 1.1.2.1.4.1.5-.1l.6-.7c.2-.2.3-.2.5-.1l1.8.9c.2.1.4.2.5.3.1.3.1.7-.1 1.2Z"/></svg>
             Agendar por WhatsApp
           </a>
-          <a href="#paquetes" style="display:inline-flex; align-items:center; gap:8px; border:1.5px solid rgba(255,255,255,0.35); color:#fff; font-weight:700; font-size:16px; padding:15px 26px; border-radius:999px;">Ver paquetes y precios</a>
+          <a href="#paquetes" style="display:inline-flex; align-items:center; gap:8px; border:1.5px solid rgba(255,255,255,0.35); color:#fff; font-weight:700; font-size:16px; padding:15px 26px; border-radius:999px;">Ver paquetes de mantenimiento</a>
         </div>
         <div style="display:flex; gap:28px; margin-top:38px; flex-wrap:wrap;">
           <div><div style="font-family:'Barlow Condensed'; font-weight:800; font-size:30px; line-height:1;">100%</div><div style="font-size:13px; color:#9FB4D6; font-weight:500;">Trabajo garantizado</div></div>
@@ -204,31 +204,43 @@
     <div style="max-width:1180px; margin:0 auto; padding:clamp(56px,7vw,90px) 24px;">
       <div style="text-align:center; max-width:640px; margin:0 auto 48px;">
         <div style="font-family:'Barlow Condensed'; font-weight:700; font-size:15px; letter-spacing:3px; color:#1B5AD1; text-transform:uppercase; margin-bottom:10px;">Paquetes de mantenimiento</div>
-        <h2 style="font-family:'Barlow Condensed'; font-weight:800; font-size:clamp(32px,4vw,46px); line-height:1; color:#0C2350; margin:0 0 14px; text-transform:uppercase;">Precios claros según tu equipo</h2>
-        <p style="font-size:16px; color:#5A6B87; margin:0;">*Precios incluyen mano de obra y materiales de limpieza.</p>
+        <h2 style="font-family:'Barlow Condensed'; font-weight:800; font-size:clamp(32px,4vw,46px); line-height:1; color:#0C2350; margin:0 0 14px; text-transform:uppercase;">Paquetes según tu equipo</h2>
+        <p style="font-size:16px; color:#5A6B87; margin:0;">Cotización personalizada por WhatsApp, mano de obra y materiales de limpieza incluidos.</p>
       </div>
       <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:22px; align-items:stretch;">
 
         <div style="background:#0C2350; border:1px solid #0C2350; border-radius:18px; padding:32px 28px; display:flex; flex-direction:column; box-shadow:0 18px 40px rgba(12,35,80,0.28); position:relative; transform:translateY(-6px);">
           <span style="position:absolute; top:-12px; left:50%; transform:translateX(-50%); background:#25D366; color:#fff; font-weight:700; font-size:12px; letter-spacing:1px; padding:5px 14px; border-radius:999px; text-transform:uppercase;">Más solicitado</span>
           <div style="font-family:'Barlow Condensed'; font-weight:700; font-size:18px; letter-spacing:1px; color:#6FA8FF; text-transform:uppercase;">1 Tonelada</div>
-          <div style="display:flex; align-items:baseline; gap:6px; margin:12px 0 4px;"><span style="font-weight:600; color:#9FB4D6; font-size:16px;">Desde</span><span style="font-family:'Barlow Condensed'; font-weight:800; font-size:52px; color:#fff; line-height:1;">$800</span><span style="font-weight:700; color:#9FB4D6; font-size:16px;">MXN</span></div>
-          <p style="font-size:14px; color:#B9C9E6; margin:0 0 22px; line-height:1.5;">Mantenimiento completo para minisplit de 1 tonelada.</p>
-          <a href="{{ wa1 }}" target="_blank" style="margin-top:auto; text-align:center; background:#25D366; color:#fff; font-weight:700; padding:13px; border-radius:999px; font-size:15px;">Agendar 1 tonelada</a>
+          <p style="font-size:14px; color:#B9C9E6; margin:12px 0 18px; line-height:1.5;">Mantenimiento completo para minisplit de 1 tonelada.</p>
+          <ul style="list-style:none; margin:0 0 22px; padding:0; display:flex; flex-direction:column; gap:10px;">
+            <li style="display:flex; gap:8px; align-items:flex-start; font-size:14px; color:#EAF1FF;"><span style="color:#6FA8FF;">✓</span> Limpieza de evaporador y condensador</li>
+            <li style="display:flex; gap:8px; align-items:flex-start; font-size:14px; color:#EAF1FF;"><span style="color:#6FA8FF;">✓</span> Revisión eléctrica y de presiones</li>
+            <li style="display:flex; gap:8px; align-items:flex-start; font-size:14px; color:#EAF1FF;"><span style="color:#6FA8FF;">✓</span> Trabajo garantizado</li>
+          </ul>
+          <a href="{{ wa1 }}" target="_blank" style="margin-top:auto; text-align:center; background:#25D366; color:#fff; font-weight:700; padding:13px; border-radius:999px; font-size:15px;">Cotizar por WhatsApp</a>
         </div>
 
         <div style="background:#fff; border:1px solid #E2E8F2; border-radius:18px; padding:32px 28px; display:flex; flex-direction:column; box-shadow:0 6px 22px rgba(12,35,80,0.05);">
           <div style="font-family:'Barlow Condensed'; font-weight:700; font-size:18px; letter-spacing:1px; color:#1B5AD1; text-transform:uppercase;">1.5 Toneladas</div>
-          <div style="display:flex; align-items:baseline; gap:6px; margin:12px 0 4px;"><span style="font-weight:600; color:#5A6B87; font-size:16px;">Desde</span><span style="font-family:'Barlow Condensed'; font-weight:800; font-size:52px; color:#0C2350; line-height:1;">$900</span><span style="font-weight:700; color:#5A6B87; font-size:16px;">MXN</span></div>
-          <p style="font-size:14px; color:#5A6B87; margin:0 0 22px; line-height:1.5;">Mantenimiento completo para minisplit de 1.5 toneladas.</p>
-          <a href="{{ wa15 }}" target="_blank" style="margin-top:auto; text-align:center; background:#0C2350; color:#fff; font-weight:700; padding:13px; border-radius:999px; font-size:15px;">Agendar 1.5 toneladas</a>
+          <p style="font-size:14px; color:#5A6B87; margin:12px 0 18px; line-height:1.5;">Mantenimiento completo para minisplit de 1.5 toneladas.</p>
+          <ul style="list-style:none; margin:0 0 22px; padding:0; display:flex; flex-direction:column; gap:10px;">
+            <li style="display:flex; gap:8px; align-items:flex-start; font-size:14px; color:#2A3A5C;"><span style="color:#1B5AD1;">✓</span> Limpieza de evaporador y condensador</li>
+            <li style="display:flex; gap:8px; align-items:flex-start; font-size:14px; color:#2A3A5C;"><span style="color:#1B5AD1;">✓</span> Revisión eléctrica y de presiones</li>
+            <li style="display:flex; gap:8px; align-items:flex-start; font-size:14px; color:#2A3A5C;"><span style="color:#1B5AD1;">✓</span> Trabajo garantizado</li>
+          </ul>
+          <a href="{{ wa15 }}" target="_blank" style="margin-top:auto; text-align:center; background:#0C2350; color:#fff; font-weight:700; padding:13px; border-radius:999px; font-size:15px;">Cotizar por WhatsApp</a>
         </div>
 
         <div style="background:#fff; border:1px solid #E2E8F2; border-radius:18px; padding:32px 28px; display:flex; flex-direction:column; box-shadow:0 6px 22px rgba(12,35,80,0.05);">
           <div style="font-family:'Barlow Condensed'; font-weight:700; font-size:18px; letter-spacing:1px; color:#1B5AD1; text-transform:uppercase;">2 Toneladas</div>
-          <div style="display:flex; align-items:baseline; gap:6px; margin:12px 0 4px;"><span style="font-weight:600; color:#5A6B87; font-size:16px;">Desde</span><span style="font-family:'Barlow Condensed'; font-weight:800; font-size:52px; color:#0C2350; line-height:1;">$1100</span><span style="font-weight:700; color:#5A6B87; font-size:16px;">MXN</span></div>
-          <p style="font-size:14px; color:#5A6B87; margin:0 0 22px; line-height:1.5;">Mantenimiento completo para minisplit de 2 toneladas.</p>
-          <a href="{{ wa2 }}" target="_blank" style="margin-top:auto; text-align:center; background:#0C2350; color:#fff; font-weight:700; padding:13px; border-radius:999px; font-size:15px;">Agendar 2 toneladas</a>
+          <p style="font-size:14px; color:#5A6B87; margin:12px 0 18px; line-height:1.5;">Mantenimiento completo para minisplit de 2 toneladas.</p>
+          <ul style="list-style:none; margin:0 0 22px; padding:0; display:flex; flex-direction:column; gap:10px;">
+            <li style="display:flex; gap:8px; align-items:flex-start; font-size:14px; color:#2A3A5C;"><span style="color:#1B5AD1;">✓</span> Limpieza de evaporador y condensador</li>
+            <li style="display:flex; gap:8px; align-items:flex-start; font-size:14px; color:#2A3A5C;"><span style="color:#1B5AD1;">✓</span> Revisión eléctrica y de presiones</li>
+            <li style="display:flex; gap:8px; align-items:flex-start; font-size:14px; color:#2A3A5C;"><span style="color:#1B5AD1;">✓</span> Trabajo garantizado</li>
+          </ul>
+          <a href="{{ wa2 }}" target="_blank" style="margin-top:auto; text-align:center; background:#0C2350; color:#fff; font-weight:700; padding:13px; border-radius:999px; font-size:15px;">Cotizar por WhatsApp</a>
         </div>
 
       </div>
@@ -458,7 +470,7 @@ class Component extends DCLogic {
     const raw = [
       { q: '¿Cada cuánto debo dar mantenimiento a mi minisplit?', a: 'Recomendamos un mantenimiento completo cada 6 meses para mantener el equipo en las mejores condiciones, con mejor enfriamiento y menor consumo de energía.' },
       { q: '¿Qué incluye el mantenimiento?', a: 'Limpieza de filtros, lavado de evaporador y condensador, limpieza de turbina y drenaje, revisión de conexiones eléctricas, presiones y temperatura, además de verificación general del equipo con Limpiador de serpentines.' },
-      { q: '¿Los precios incluyen todo?', a: 'Sí, los paquetes desde $800, $900 y $1100 MXN incluyen mano de obra y materiales de limpieza según la capacidad de tu minisplit (1, 1.5 o 2 toneladas).' },
+      { q: '¿Cuánto cuesta el mantenimiento?', a: 'El costo varía según promociones vigentes y la capacidad de tu equipo (1, 1.5 o 2 toneladas), e incluye mano de obra y materiales de limpieza. Escríbenos por WhatsApp y te damos una cotización al momento.' },
       { q: '¿A qué zonas dan servicio?', a: 'Trabajamos a domicilio en Monterrey y toda la zona metropolitana. Escríbenos por WhatsApp para confirmar tu colonia.' },
       { q: '¿También hacen instalaciones?', a: 'Sí. Realizamos instalación básica y profesional de electricidad para tu minisplit, además de diagnóstico para detectar fallas.' }
     ];
@@ -472,9 +484,9 @@ class Component extends DCLogic {
     const gallery = this.GALLERY.concat(this.GALLERY);
     return {
       waHero: link('Hola AREVSA, quiero información sobre el mantenimiento de mi minisplit.'),
-      wa1: link('Hola AREVSA, quiero agendar el mantenimiento de mi minisplit de 1 tonelada (desde $800).'),
-      wa15: link('Hola AREVSA, quiero agendar el mantenimiento de mi minisplit de 1.5 toneladas (desde $900).'),
-      wa2: link('Hola AREVSA, quiero agendar el mantenimiento de mi minisplit de 2 toneladas (desde $1100).'),
+      wa1: link('Hola AREVSA, quiero cotizar el mantenimiento de mi minisplit de 1 tonelada.'),
+      wa15: link('Hola AREVSA, quiero cotizar el mantenimiento de mi minisplit de 1.5 toneladas.'),
+      wa2: link('Hola AREVSA, quiero cotizar el mantenimiento de mi minisplit de 2 toneladas.'),
       faqs,
       gallery,
       galleryPrev: () => this.marqueeStep(-1),
