@@ -8,6 +8,6 @@
 - [ ] Confirmar "Trabajo garantizado" y sus condiciones.
 - [ ] Aviso de privacidad, condiciones e identificación comercial.
 - [ ] Reseñas verificables con permiso (`testimonials`).
-- [ ] Análisis de competencia.
+- [ ] Definir garantía, horario, formas de pago y pólizas (ver COMPETENCIA.md).
 - [ ] Probar en teléfonos reales y vista previa del enlace en WhatsApp.
 - [ ] Logotipo en vector (hoy se recorta del mapa).
