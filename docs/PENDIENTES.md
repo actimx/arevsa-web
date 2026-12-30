@@ -2,8 +2,7 @@
 
 - [ ] Llave `SHOP_DEPLOY_KEY` y cambio de fuente en Pages.
 - [ ] Fusionar el PR de Shop y fijar el SHA de `main`.
-- [ ] Confirmar tarifario (boiler de paso $900, promoción interior $500, descuentos, precios por metro).
-- [ ] Volante: retirar o corregir teléfono y precios.
+- [x] Tarifario del cotizador confirmado por el propietario (30/12/2026).
 - [ ] Confirmar los servicios que sí se atienden, incluidos venta de equipos, lavadoras y refrigeradores.
 - [ ] Confirmar "Trabajo garantizado" y sus condiciones.
 - [ ] Aviso de privacidad, condiciones e identificación comercial.

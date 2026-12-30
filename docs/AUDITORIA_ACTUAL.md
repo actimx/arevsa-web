@@ -14,7 +14,7 @@
 - WhatsApp 528130777662. El mensaje es un borrador; no agenda ni cobra.
 
 ## Hallazgos que requieren decisión
-- `uploads/Arevsa_flyer.jpeg` muestra otro teléfono (811 242 9289) y precios de mantenimiento distintos a los del catálogo. Sigue publicado en su URL, sin enlaces.
+- El volante de `uploads/` mostraba otro teléfono y precios distintos. Se retiró; los precios vigentes son los del cotizador.
 - El mapa original dice "Profesionales certificados". La versión web recorta esa franja.
 - La página anterior mostraba cinco reseñas sin fuente verificable. No se migraron.
 - El README de Shop pide confirmar el tarifario y agregar aviso de privacidad antes de producción.
