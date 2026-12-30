@@ -1,0 +1,13 @@
+---
+import { site } from '../config/site'
+---
+<section id="cobertura" class="band soft">
+  <div class="wrap split">
+    <div>
+      <h2>Monterrey y zona metropolitana</h2>
+      <p class="lead">Servicio a domicilio. Si no sabes si llegamos a tu colonia, escríbenos y te confirmamos.</p>
+      <ul class="chips">{site.coverage.map(c => <li>{c}</li>)}</ul>
+    </div>
+    <img class="framed" src="/img/cobertura.webp" width="1448" height="735" loading="lazy" alt="Mapa de la zona de cobertura de AREVSA: Guadalupe, Monterrey, San Nicolás, Apodaca y San Pedro" />
+  </div>
+</section>

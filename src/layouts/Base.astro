@@ -1,0 +1,86 @@
+---
+import '../styles/global.css'
+import { site, wa } from '../config/site'
+import { activePages } from '../content/services'
+interface Props { title: string; description: string; crumb?: string; service?: string; noindex?: boolean }
+const { title, description, crumb, service, noindex } = Astro.props
+const canonical = new URL(Astro.url.pathname, site.url).href
+const image = `${site.url}/img/TR_trabajadores.jpeg`
+const business = {
+  '@type': 'HomeAndConstructionBusiness',
+  '@id': `${site.url}/#negocio`,
+  name: site.name,
+  slogan: site.slogan,
+  url: `${site.url}/`,
+  image,
+  logo: `${site.url}/img/arevsa-logo.png`,
+  telephone: `+${site.whatsapp}`,
+  address: { '@type': 'PostalAddress', addressLocality: site.city, addressRegion: 'Nuevo León', addressCountry: 'MX' },
+  areaServed: site.coverage.map(name => ({ '@type': 'City', name })),
+}
+const graph: object[] = [business]
+if (crumb) graph.push({
+  '@type': 'BreadcrumbList',
+  itemListElement: [['Inicio', `${site.url}/`], [crumb, canonical]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })),
+})
+if (service) graph.push({ '@type': 'Service', name: service, provider: { '@id': `${site.url}/#negocio` }, areaServed: 'Monterrey y zona metropolitana', url: canonical })
+const nav = [...activePages.map(s => [`/${s.slug}/`, s.name]), ['/negocios/', 'Negocios'], ['/nosotros/', 'Nosotros'], ['/contacto/', 'Contacto']]
+---
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#0C2350" />
+  {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={site.name} />
+  <meta property="og:locale" content="es_MX" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={image} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={image} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })} />
+  <slot name="head" />
+</head>
+<body data-service={service}>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="logo" href="/"><img src="/img/arevsa-logo.png" width="138" height="30" alt="AREVSA" /><span>MULTISERVICIOS</span></a>
+      <nav class="desktop" aria-label="Principal">{nav.map(([href, name]) => <a href={href} aria-current={href === Astro.url.pathname ? 'page' : undefined}>{name}</a>)}</nav>
+      <a class="btn small" href="/cotizar/">Cotizar</a>
+      <details class="menu">
+        <summary aria-label="Menú"><span aria-hidden="true">☰</span></summary>
+        <nav aria-label="Menú móvil">{nav.map(([href, name]) => <a href={href}>{name}</a>)}</nav>
+      </details>
+    </div>
+  </header>
+  <main id="contenido">
+    {crumb && <nav class="wrap crumbs" aria-label="Ruta de navegación"><a href="/">Inicio</a> / <span aria-current="page">{crumb}</span></nav>}
+    <slot />
+  </main>
+  <footer class="foot">
+    <div class="wrap">
+      <p><img src="/img/arevsa-logo.png" width="138" height="30" alt="AREVSA" loading="lazy" /></p>
+      <p>{site.slogan}</p>
+      <nav aria-label="Pie de página">{nav.map(([href, name]) => <a href={href}>{name}</a>)}<a href="/cotizar/">Cotizador</a></nav>
+      <p>{site.city}, Nuevo León · <a href={`tel:+${site.whatsapp}`}>{site.phone}</a></p>
+      <p>© 2026 AREVSA. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+  <a class="float" href={wa('Hola AREVSA, quiero información sobre sus servicios.')} aria-label="Escríbenos por WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2Zm5.600 14.2c-.2.600-1.200 1.100-1.700 1.200-.4.100-1 .100-1.600-.100-.4-.100-.9-.300-1.500-.600-2.700-1.200-4.500-3.900-4.600-4.100-.100-.200-1.100-1.400-1.100-2.700s.7-1.900.900-2.2c.2-.2.500-.300.700-.300h.500c.2 0 .400 0 .600.500l.800 1.900c.100.200.100.300 0 .500l-.400.500-.300.300c-.100.100-.2.300-.100.500.100.200.600 1 1.300 1.600.900.800 1.600 1 1.800 1.100.2.100.4.100.500-.100l.600-.700c.2-.2.300-.2.500-.100l1.800.900c.2.100.400.2.500.3.100.3.100.700-.100 1.200Z"/></svg>
+  </a>
+  <script>import '../scripts/site'</script>
+</body>
+</html>

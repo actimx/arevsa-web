@@ -1,0 +1,30 @@
+name: Validar
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    # Los PR desde forks no reciben secretos y no pueden leer arevsa-shop.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: lock
+        run: echo "commit=$(node -p "require('./shop.lock.json').commit")" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: actimx/arevsa-shop
+          ref: ${{ steps.lock.outputs.commit }}
+          ssh-key: ${{ secrets.SHOP_DEPLOY_KEY }}
+          path: .shop-src
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: node test.cjs
+        working-directory: .shop-src
+      - run: npm run build
+        env: { AREVSA_SHOP_DIR: '${{ github.workspace }}/.shop-src' }
+      - run: npx playwright install --with-deps chromium
+      - run: npm test

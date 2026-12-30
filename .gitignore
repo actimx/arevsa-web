@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.astro/
+.shop/
+public/cotizador/
+capturas/
+.shop-src/

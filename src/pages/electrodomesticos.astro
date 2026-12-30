@@ -1,0 +1,14 @@
+---
+import Specialty from '../components/Specialty.astro'
+---
+<Specialty name="Electrodomésticos" origin="la página de electrodomésticos" sku={600}
+  title="Estufas, lavadoras y refrigeradores en Monterrey | AREVSA"
+  description="Estufas con precio en línea. Consulta disponibilidad para lavadoras, secadoras y refrigeradores en Monterrey y área metropolitana."
+  heading="Tus electrodomésticos, de vuelta al trabajo"
+  intro="Cotiza estufas en línea y consúltanos por lavadoras, secadoras y refrigeradores."
+  groups={[
+    { title: 'Estufas', items: ['Diagnóstico', 'Mantenimiento', 'Conexión'] },
+    { title: 'Lavadoras y secadoras', items: ['Sujeto a disponibilidad', 'Envía marca, modelo y falla'], ask: 'Hola AREVSA, necesito revisar una lavadora o secadora. ¿Tienen disponibilidad?' },
+    { title: 'Refrigeradores', items: ['Sujeto a disponibilidad', 'Envía marca, modelo y falla'], ask: 'Hola AREVSA, necesito revisar un refrigerador. ¿Tienen disponibilidad?' },
+  ]}
+  note="Los servicios de gas están sujetos a la compatibilidad del equipo y a la disponibilidad de técnico especializado." />

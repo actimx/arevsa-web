@@ -1,0 +1,30 @@
+---
+import { shop, wa } from '../config/site'
+type Category = keyof typeof shop.routes
+interface Props { only?: Category[] }
+const all: { key: Category; title: string; text: string; event?: string }[] = [
+  { key: 'minisplits', title: 'Comprar un minisplit', text: 'Solo equipo o con instalación.', event: 'request_installation' },
+  { key: 'boilers', title: 'Comprar un boiler', text: 'Solo equipo o con instalación.', event: 'request_installation' },
+  { key: 'refacciones', title: 'Consultar refacciones', text: 'Envía marca, modelo y foto de la placa.' },
+  { key: 'relacionados', title: 'Productos relacionados', text: 'Kits, protecciones y accesorios para tu servicio.' },
+]
+const items = all.filter(i => !Astro.props.only || Astro.props.only.includes(i.key))
+---
+<section class="band">
+  <div class="wrap">
+    <h2>Compra de equipos</h2>
+    <p class="lead">Te cotizamos el equipo según tu espacio. La disponibilidad y el precio se confirman por WhatsApp.</p>
+    <div class="grid">
+      {items.map(i => (
+        <article class="card">
+          <h3>{i.title}</h3>
+          <p>{i.text}</p>
+          {shop.enabled
+            ? <a class="btn" href={new URL(shop.routes[i.key], shop.baseUrl).href} data-track="click_shop">Ver en la tienda</a>
+            : <a class="btn wa" href={wa(`Hola AREVSA, quiero ${i.title.toLowerCase()}. ¿Qué opciones tienen?`)} data-track={i.event}>Preguntar por WhatsApp</a>}
+        </article>
+      ))}
+    </div>
+    {shop.enabled && <p><a href={shop.baseUrl} data-track="click_shop">Ir a la tienda AREVSA</a></p>}
+  </div>
+</section>

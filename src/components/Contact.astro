@@ -1,0 +1,15 @@
+---
+import { site, wa } from '../config/site'
+interface Props { message?: string }
+const { message = 'Hola AREVSA, quiero información sobre sus servicios.' } = Astro.props
+---
+<section id="contacto" class="band dark">
+  <div class="wrap">
+    <h2>Cuéntanos qué necesitas</h2>
+    <p class="lead">Escríbenos por WhatsApp. Confirmamos cobertura, total y horario antes de agendar.</p>
+    <div class="actions">
+      <a class="btn wa" href={wa(message)}>Contactar por WhatsApp</a>
+      <a class="btn ghost" href={`tel:+${site.whatsapp}`}>Llamar al {site.phone}</a>
+    </div>
+  </div>
+</section>
