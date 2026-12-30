@@ -1,0 +1,43 @@
+name: Publicar
+# Solo manual y solo desde main. Ver docs/DEPLOYMENT.md antes del primer uso.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: lock
+        run: echo "commit=$(node -p "require('./shop.lock.json').commit")" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: actimx/arevsa-shop
+          ref: ${{ steps.lock.outputs.commit }}
+          ssh-key: ${{ secrets.SHOP_DEPLOY_KEY }}
+          path: .shop-src
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run build
+        env: { AREVSA_SHOP_DIR: '${{ github.workspace }}/.shop-src' }
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: dist }
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

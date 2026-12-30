@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro'
+import Quoter from './Quoter.astro'
+import ShopBlock from './ShopBlock.astro'
+import Coverage from './Coverage.astro'
+import Contact from './Contact.astro'
+import Skyline from './Skyline.astro'
+import { wa } from '../config/site'
+interface Props {
+  name: string; title: string; description: string; heading: string; intro: string; origin: string; sku: number
+  groups: { title: string; items: string[]; ask?: string }[]
+  note: string; shop?: 'boilers' | 'refacciones'
+}
+const p = Astro.props
+const contact = `Hola AREVSA, necesito ayuda con ${p.name.toLowerCase()}.`
+---
+<Base title={p.title} description={p.description} crumb={p.name} service={p.name}>
+  <section class="hero">
+    <Skyline />
+    <div class="wrap">
+      <h1>{p.heading}</h1>
+      <p>{p.intro}</p>
+      <div class="actions">
+        <a class="btn" href="#cotizador">Cotizar ahora</a>
+        <a class="btn wa" href={wa(contact)}>Contactar por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <h2>Qué atendemos</h2>
+      <div class="grid">
+        {p.groups.map(g => (
+          <article class="card">
+            <h3>{g.title}</h3>
+            <ul class="checks">{g.items.map(i => <li>{i}</li>)}</ul>
+            {g.ask && <a class="btn wa" href={wa(g.ask)}>Consultar por WhatsApp</a>}
+          </article>
+        ))}
+      </div>
+      <p>{p.note}</p>
+    </div>
+  </section>
+  <Quoter origin={p.origin} sku={p.sku} />
+  <ShopBlock only={p.shop ? [p.shop, 'refacciones'] : ['refacciones']} />
+  <Coverage />
+  <Contact message={contact} />
+</Base>

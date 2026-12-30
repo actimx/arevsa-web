@@ -1,0 +1,11 @@
+---
+import { photos } from '../content/services'
+---
+<section id="galeria" class="band">
+  <div class="wrap">
+    <h2>Trabajos reales</h2>
+    <ul class="gallery" tabindex="0" aria-label="Fotos de trabajos; desliza para ver más">
+      {photos.map(p => <li><img src={encodeURI(`/img/${p.file}`)} alt={p.alt} width="260" height="260" loading="lazy" /></li>)}
+    </ul>
+  </div>
+</section>

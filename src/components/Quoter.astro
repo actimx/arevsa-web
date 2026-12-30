@@ -1,0 +1,33 @@
+---
+import { quotation, wa } from '../config/site'
+import lock from '../../shop.lock.json'
+import markup from '../../.shop/quoter.html?raw'
+interface Props { origin: string; sku?: number; heading?: string }
+const { origin, sku = 201, heading = 'Cotiza tu servicio' } = Astro.props
+const v = lock.commit.slice(0, 7)
+---
+<section id="cotizador" class="band soft">
+  <div class="wrap">
+    {heading && <h2>{heading}</h2>}
+    {quotation.enabled ? (
+      <>
+        <div class="quoter" set:html={markup} />
+        <div class="quote-actions">
+          <button type="button" id="copy-link" class="btn ghost">Copiar enlace de este servicio</button>
+          <button type="button" id="share-link" class="btn ghost" hidden>Compartir</button>
+          <span id="quote-status" role="status"></span>
+        </div>
+        <noscript><p>Activa JavaScript para usar el cotizador o <a href={wa(`Hola AREVSA, vengo de ${origin}. Quiero cotizar un servicio.`)}>escríbenos por WhatsApp</a>.</p></noscript>
+        <script is:inline define:vars={{ origin, sku }}>
+          const c = (new URLSearchParams(location.search).get('utm_campaign') || '').replace(/[^\w.-]/g, '').slice(0, 60)
+          window.AREVSA_QUOTE = { origin: origin + (c ? ` (campaña ${c})` : ''), defaultSku: sku }
+        </script>
+        <script is:inline src={`/cotizador/catalog.js?v=${v}`}></script>
+        <script is:inline src={`/cotizador/shop.js?v=${v}`}></script>
+        <script>import '../scripts/quoter'</script>
+      </>
+    ) : (
+      <a class="btn wa" href={wa(`Hola AREVSA, vengo de ${origin}. Quiero cotizar un servicio.`)}>Cotizar por WhatsApp</a>
+    )}
+  </div>
+</section>

@@ -1,0 +1,86 @@
+---
+import Base from '../layouts/Base.astro'
+import Quoter from '../components/Quoter.astro'
+import ShopBlock from '../components/ShopBlock.astro'
+import Gallery from '../components/Gallery.astro'
+import Coverage from '../components/Coverage.astro'
+import Faq from '../components/Faq.astro'
+import Contact from '../components/Contact.astro'
+import Skyline from '../components/Skyline.astro'
+import { site, testimonials, wa } from '../config/site'
+import { activePages, problems, specialties } from '../content/services'
+const plumbing = specialties.find(s => s.slug === 'plomeria')!
+---
+<Base title="AREVSA Multiservicios | Minisplits, electricidad y boilers en Monterrey" description="Instalación, mantenimiento y reparación de minisplits, electricidad, boilers y electrodomésticos en Guadalupe, Monterrey y su área metropolitana.">
+  <script slot="head" is:inline>if (location.hash === '#paquetes') location.replace('/minisplits/' + location.search + '#paquetes')</script>
+  <section class="hero">
+    <Skyline />
+    <div class="wrap">
+      <p class="eyebrow">{site.slogan}</p>
+      <h1>Soluciones para tu hogar y negocio, <em>en un solo lugar</em></h1>
+      <p>Instalación, mantenimiento y reparación de minisplits, electricidad, boilers, electrodomésticos y más en Monterrey y su área metropolitana.</p>
+      <div class="actions">
+        <a class="btn" href="#cotizador">Cotizar ahora</a>
+        <a class="btn wa" href={wa('Hola AREVSA, quiero información sobre sus servicios.')}>Contactar por WhatsApp</a>
+        <a class="btn ghost" href="#servicios">Explorar servicios</a>
+      </div>
+    </div>
+  </section>
+  <Quoter origin="la página principal" />
+  <section id="servicios" class="band">
+    <div class="wrap">
+      <h2>Especialidades</h2>
+      <div class="grid">
+        {activePages.map(s => <article class="card"><h3>{s.name}</h3><p>{s.summary}</p><a class="btn ghost" href={`/${s.slug}/`}>Ver {s.name.toLowerCase()}</a></article>)}
+        <article class="card"><h3>{plumbing.name}</h3><p>{plumbing.summary}</p><a class="btn ghost" href={`/cotizar/?s=${plumbing.sku}`}>Cotizar plomería</a></article>
+      </div>
+    </div>
+  </section>
+  <section id="problemas" class="band soft">
+    <div class="wrap">
+      <h2>¿Qué está fallando?</h2>
+      <p class="lead">Elige tu problema y te llevamos al servicio que corresponde.</p>
+      <ul class="chips">{problems.map(p => <li><a href={p.sku ? `/cotizar/?s=${p.sku}` : wa(p.message!)}>{p.label}</a></li>)}</ul>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <h2>Por qué AREVSA</h2>
+      <div class="grid">
+        <article class="card"><h3>Un solo contacto</h3><p>Aire acondicionado, electricidad, boilers y más sin buscar varios proveedores.</p></article>
+        <article class="card"><h3>Precio antes de agendar</h3><p>Consulta el estimado en línea; confirmamos total y alcance por WhatsApp.</p></article>
+        <article class="card"><h3>A domicilio</h3><p>Atendemos en Guadalupe y el área metropolitana de Monterrey.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="band soft">
+    <div class="wrap">
+      <h2>Cómo trabajamos</h2>
+      <ol class="grid steps">
+        <li><h3>Cotiza</h3><p>Elige el servicio y revisa el estimado.</p></li>
+        <li><h3>Envíanos detalles</h3><p>Manda fotos, marca, modelo o síntomas por WhatsApp.</p></li>
+        <li><h3>Confirmamos</h3><p>Validamos cobertura, total y horario.</p></li>
+        <li><h3>Hacemos el trabajo</h3><p>Visitamos tu domicilio en el horario acordado.</p></li>
+      </ol>
+    </div>
+  </section>
+  <ShopBlock />
+  <section class="band soft">
+    <div class="wrap split">
+      <article class="card" id="paquetes"><h2>Para hogares</h2><p>Mantenimiento de minisplits por tonelaje, boilers, instalaciones eléctricas y arreglos del día a día.</p><a class="btn ghost" href="/minisplits/#paquetes">Ver paquetes de mantenimiento</a></article>
+      <article class="card"><h2>Para negocios</h2><p>Atención a locales y oficinas. Cuéntanos cuántos equipos o puntos necesitas revisar.</p><a class="btn ghost" href="/negocios/">Servicios para negocios</a></article>
+    </div>
+  </section>
+  <Gallery />
+  {testimonials.length > 0 && (
+    <section class="band soft"><div class="wrap"><h2>Lo que dicen nuestros clientes</h2><div class="grid">{testimonials.map(t => <blockquote class="card"><p>{t.quote}</p><cite>{t.author} · {t.source}</cite></blockquote>)}</div></div></section>
+  )}
+  <Coverage />
+  <Faq items={[
+    ['¿El precio del cotizador es definitivo?', 'Es un estimado. Confirmamos cobertura, traslado, total y horario por WhatsApp. Salvo lo indicado, materiales y refacciones se cotizan aparte.'],
+    ['¿A qué zonas dan servicio?', 'Guadalupe, Monterrey y el área metropolitana. Escríbenos para confirmar tu colonia.'],
+    ['¿Usar el cotizador agenda mi cita?', 'No. Se abre un borrador de WhatsApp que tú decides enviar; la cita queda cuando la confirmamos.'],
+    ['¿Atienden algo que no está en el cotizador?', 'Escríbenos con los detalles y te decimos si podemos atenderlo.'],
+  ]} />
+  <Contact />
+</Base>

@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro'
+import Gallery from '../components/Gallery.astro'
+import Contact from '../components/Contact.astro'
+import { site } from '../config/site'
+---
+<Base title="Nosotros | AREVSA Multiservicios" description="AREVSA, en Guadalupe, Nuevo León: ingeniería creativa para ti, tu negocio y tu familia." crumb="Nosotros">
+  <section class="band">
+    <div class="wrap narrow">
+      <h1>Nosotros</h1>
+      <p class="lead">{site.slogan}</p>
+      <p>Somos AREVSA, con base en Guadalupe, Nuevo León. Empezamos a darnos a conocer por el servicio de minisplits y hoy reunimos en un solo lugar las soluciones que más se necesitan en casa y en el negocio: climatización, electricidad, boilers, electrodomésticos y plomería básica.</p>
+      <p>Te decimos con claridad qué necesita tu equipo y confirmamos el alcance y el total antes de agendar.</p>
+    </div>
+  </section>
+  <Gallery />
+  <Contact />
+</Base>

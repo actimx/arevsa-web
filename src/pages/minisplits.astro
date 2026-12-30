@@ -1,0 +1,99 @@
+---
+import Base from '../layouts/Base.astro'
+import Quoter from '../components/Quoter.astro'
+import ShopBlock from '../components/ShopBlock.astro'
+import Gallery from '../components/Gallery.astro'
+import Coverage from '../components/Coverage.astro'
+import Faq from '../components/Faq.astro'
+import Contact from '../components/Contact.astro'
+import { wa } from '../config/site'
+const hero = wa('Hola AREVSA, quiero información sobre el mantenimiento de mi minisplit.')
+const packs = [
+  { t: '1 tonelada', name: '1 tonelada', sku: 201 },
+  { t: '1.5 toneladas', name: '1.5 toneladas', sku: 202 },
+  { t: '2 toneladas', name: '2 toneladas', sku: 203 },
+]
+const cards = [
+  ['Mantenimiento profundo', 'Limpieza completa de filtros, evaporador, condensador, turbina y drenaje con limpiador de serpentines para eliminar suciedad y bacterias.', ['Lavado de evaporador y condensador', 'Revisión de presiones y temperatura', 'Verificación general del equipo']],
+  ['Instalación eléctrica', 'Instalación básica y profesional de electricidad para tu minisplit, con conexiones seguras y bien protegidas.', ['Conexiones seguras y ordenadas', 'Revisión de protecciones', 'Trabajo limpio y garantizado']],
+  ['Diagnóstico', 'Revisamos tu equipo para detectar fallas, medir su desempeño y decirte con claridad qué necesita.', ['Detección de fallas', 'Medición de rendimiento', 'Recomendación honesta']],
+] as const
+---
+<Base title="Minisplits en Monterrey: mantenimiento, instalación y reparación | AREVSA" description="Mantenimiento, instalación, diagnóstico y reparación de minisplits en Guadalupe, Monterrey y área metropolitana. Cotiza en línea." crumb="Minisplits" service="Minisplits">
+  <section class="hero">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Servicio profesional · Confiable y garantizado</p>
+        <h1>Aire limpio, más fresco y <em>mayor ahorro</em></h1>
+        <p>Mantenimiento profundo, instalación eléctrica y diagnóstico para tu minisplit en Monterrey y zona metropolitana.</p>
+        <div class="actions">
+          <a class="btn" href="#cotizador">Cotizar ahora</a>
+          <a class="btn wa" href={hero}>Agendar por WhatsApp</a>
+          <a class="btn ghost" href="#paquetes">Ver paquetes de mantenimiento</a>
+        </div>
+      </div>
+      <img class="framed" src="/img/TR_trabajadores.jpeg" width="1280" height="960" alt="Técnicos de AREVSA dando mantenimiento a minisplits" />
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap grid">
+      <article class="card"><h3>Aire más limpio</h3><p>Más saludable en casa.</p></article>
+      <article class="card"><h3>Menor consumo</h3><p>Ahorra en tu recibo de luz.</p></article>
+      <article class="card"><h3>Mayor vida útil</h3><p>Menos fallas costosas.</p></article>
+    </div>
+  </section>
+  <section id="servicios" class="band soft">
+    <div class="wrap">
+      <h2>Todo para que tu equipo trabaje mejor</h2>
+      <div class="grid">
+        {cards.map(([title, text, list]) => <article class="card"><h3>{title}</h3><p>{text}</p><ul class="checks">{list.map(i => <li>{i}</li>)}</ul></article>)}
+      </div>
+      <p class="lead" style="margin:28px 0 12px">También atendemos:</p>
+      <ul class="chips">{['Venta de equipos', 'Instalación', 'Reubicación', 'Desinstalación', 'Tarjetas electrónicas', 'Equipos inverter y convencionales', 'Drenajes', 'Motores', 'Capacitores', 'Fugas y refrigerante'].map(i => <li>{i}</li>)}</ul>
+    </div>
+  </section>
+  <section id="paquetes" class="band">
+    <div class="wrap">
+      <h2>Paquetes según tu equipo</h2>
+      <p class="lead">Elige la capacidad y revisa el estimado en el cotizador.</p>
+      <div class="grid">
+        {packs.map(p => (
+          <article class="card">
+            <h3>{p.t}</h3>
+            <p>Mantenimiento completo para minisplit de {p.name}.</p>
+            <ul class="checks"><li>Limpieza de evaporador y condensador</li><li>Revisión eléctrica y de presiones</li><li>Trabajo garantizado</li></ul>
+            <p><a href={`/minisplits/?s=${p.sku}#cotizador`}>Ver precio en el cotizador</a></p>
+            <a class="btn wa" href={wa(`Hola AREVSA, quiero cotizar el mantenimiento de mi minisplit de ${p.name}.`)}>Cotizar por WhatsApp</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <Quoter origin="la página de minisplits" sku={201} />
+  <section class="band">
+    <div class="wrap split">
+      <div>
+        <h2>Nuestro mantenimiento a fondo</h2>
+        <ul class="checks">{['Limpieza de filtros', 'Lavado de evaporador y condensador', 'Limpieza de la turbina (rodillo)', 'Limpieza del drenaje', 'Revisión de conexiones eléctricas', 'Revisión de presiones y temperatura', 'Verificación general del funcionamiento'].map(i => <li>{i}</li>)}</ul>
+      </div>
+      <article class="card"><h3>Se utiliza limpiador de serpentines</h3><p>Limpia profundamente, elimina suciedad y bacterias, mejora el rendimiento y prolonga la vida útil de tu equipo.</p><p><strong>Cuida tu equipo, cuida tu salud.</strong></p></article>
+    </div>
+  </section>
+  <section class="band dark">
+    <div class="wrap">
+      <h2>Damos servicio a todas las marcas</h2>
+      <p>LG · Mirage · Mabe · Carrier · Midea · Samsung · York</p>
+    </div>
+  </section>
+  <ShopBlock only={['minisplits', 'refacciones']} />
+  <Gallery />
+  <Coverage />
+  <Faq items={[
+    ['¿Cada cuánto debo dar mantenimiento a mi minisplit?', 'Recomendamos un mantenimiento completo cada 6 meses para mantener el equipo en las mejores condiciones, con mejor enfriamiento y menor consumo de energía.'],
+    ['¿Qué incluye el mantenimiento?', 'Limpieza de filtros, lavado de evaporador y condensador, limpieza de turbina y drenaje, revisión de conexiones eléctricas, presiones y temperatura, además de verificación general del equipo con limpiador de serpentines.'],
+    ['¿Cuánto cuesta el mantenimiento?', 'Depende de la capacidad de tu equipo (1, 1.5 o 2 toneladas). Consulta el estimado en el cotizador y lo confirmamos por WhatsApp.'],
+    ['¿A qué zonas dan servicio?', 'Trabajamos a domicilio en Monterrey y toda la zona metropolitana. Escríbenos por WhatsApp para confirmar tu colonia.'],
+    ['¿También hacen instalaciones?', 'Sí. Realizamos instalación básica y profesional de electricidad para tu minisplit, además de diagnóstico para detectar fallas.'],
+  ]} />
+  <Contact message="Hola AREVSA, quiero información sobre el mantenimiento de mi minisplit." />
+</Base>
