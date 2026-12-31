@@ -17,6 +17,7 @@ const v = lock.commit.slice(0, 7)
           <button type="button" id="share-link" class="btn ghost" hidden>Compartir</button>
           <span id="quote-status" role="status"></span>
         </div>
+        <p><a href="/privacidad/">Aviso de privacidad</a></p>
         <noscript><p>Activa JavaScript para usar el cotizador o <a href={wa(`Hola AREVSA, vengo de ${origin}. Quiero cotizar un servicio.`)}>escríbenos por WhatsApp</a>.</p></noscript>
         <script is:inline define:vars={{ origin, sku }}>
           const c = (new URLSearchParams(location.search).get('utm_campaign') || '').replace(/[^\w.-]/g, '').slice(0, 60)

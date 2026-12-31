@@ -73,7 +73,7 @@ const nav = [...activePages.map(s => [`/${s.slug}/`, s.name]), ['/negocios/', 'N
     <div class="wrap">
       <p><img src="/img/arevsa-logo.png" width="138" height="30" alt="AREVSA" loading="lazy" /></p>
       <p>{site.slogan}</p>
-      <nav aria-label="Pie de página">{nav.map(([href, name]) => <a href={href}>{name}</a>)}<a href="/cotizar/">Cotizador</a></nav>
+      <nav aria-label="Pie de página">{nav.map(([href, name]) => <a href={href}>{name}</a>)}<a href="/cotizar/">Cotizador</a><a href="/privacidad/">Aviso de privacidad</a></nav>
       <p>{site.city}, Nuevo León · <a href={`tel:+${site.whatsapp}`}>{site.phone}</a></p>
       <p>© 2026 AREVSA. Todos los derechos reservados.</p>
     </div>

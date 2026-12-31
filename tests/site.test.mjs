@@ -9,7 +9,7 @@ import { pathToFileURL } from 'node:url'
 import { chromium } from 'playwright'
 import { dist, serve } from './server.mjs'
 
-const pages = ['/', '/minisplits/', '/electricidad/', '/boilers/', '/electrodomesticos/', '/cotizar/', '/negocios/', '/nosotros/', '/contacto/']
+const pages = ['/', '/minisplits/', '/electricidad/', '/boilers/', '/electrodomesticos/', '/cotizar/', '/negocios/', '/nosotros/', '/contacto/', '/privacidad/']
 const widths = [360, 390, 430, 768, 1366, 1920]
 const html = path => readFileSync(join(dist, path, 'index.html'), 'utf8')
 let server, browser, original
