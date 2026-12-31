@@ -20,7 +20,7 @@ function render(){
  el('price').textContent=price
  el('unit').textContent=unit
  el('detail').textContent=row.detail
- const message=['Hola AREVSA, vengo de '+(embed.origin||'la tienda')+'.',groups[group.value]+' / '+row.sku+' · '+title,price+' '+unit,row.detail,el('zone').value.trim(),el('note').value.trim(),'¿Me confirman el total y la disponibilidad?'].filter(Boolean).join('\n')
+ const message=['Hola AREVSA, vengo '+('de '+(embed.origin||'la tienda')).replace(/^de el /,'del ')+'.',groups[group.value]+' / '+row.sku+' · '+title,price+' '+unit,row.detail,el('zone').value.trim(),el('note').value.trim(),'¿Me confirman el total y la disponibilidad?'].filter(Boolean).join('\n')
  el('wa').href='https://wa.me/528130777662?text='+encodeURIComponent(message)
 }
 function list(sku){
