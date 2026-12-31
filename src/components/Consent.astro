@@ -1,0 +1,21 @@
+<aside id="consent" class="consent" aria-labelledby="consent-title" hidden>
+  <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 4 4 0 0 1-4-4 4 4 0 0 1-5-5Z"/><path d="M8.5 10h.01M8 15h.01M13 13h.01M14 17h.01"/></svg>
+  <div>
+    <h2 id="consent-title">Este sitio usa cookies</h2>
+    <p>Usamos cookies y tecnologías similares necesarias para que el sitio funcione. Al dar clic en “Aceptar” aceptas los <a href="/terminos/">Términos y condiciones</a> y el <a href="/privacidad/">Aviso de privacidad</a>.</p>
+  </div>
+  <button type="button" class="btn" id="consent-accept">Aceptar</button>
+</aside>
+<script>
+  // Se guarda solo en este navegador. Cambiar la versión vuelve a mostrar el aviso.
+  const KEY = 'arevsa-consent', VERSION = '2026-12'
+  const box = document.getElementById('consent')!
+  let accepted = false
+  try { accepted = localStorage.getItem(KEY) === VERSION } catch { /* almacenamiento bloqueado */ }
+  // En las páginas legales no se muestra para no tapar el texto.
+  if (!accepted && !/^\/(terminos|privacidad)\//.test(location.pathname)) box.hidden = false
+  document.getElementById('consent-accept')!.addEventListener('click', () => {
+    try { localStorage.setItem(KEY, VERSION) } catch { /* solo se oculta en esta visita */ }
+    box.hidden = true
+  })
+</script>

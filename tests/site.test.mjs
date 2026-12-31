@@ -9,7 +9,7 @@ import { pathToFileURL } from 'node:url'
 import { chromium } from 'playwright'
 import { dist, serve } from './server.mjs'
 
-const pages = ['/', '/minisplits/', '/electricidad/', '/boilers/', '/electrodomesticos/', '/cotizar/', '/negocios/', '/nosotros/', '/contacto/', '/privacidad/']
+const pages = ['/', '/minisplits/', '/electricidad/', '/boilers/', '/electrodomesticos/', '/cotizar/', '/negocios/', '/nosotros/', '/contacto/', '/privacidad/', '/terminos/']
 const widths = [360, 390, 430, 768, 1366, 1920]
 const html = path => readFileSync(join(dist, path, 'index.html'), 'utf8')
 let server, browser, original
@@ -27,6 +27,7 @@ after(async () => { await browser?.close(); server?.close() })
 
 async function open(path, options = {}) {
   const context = await browser.newContext(options)
+  if (!options.consent) await context.addInitScript(() => localStorage.setItem('arevsa-consent', '2026-12'))
   const page = await context.newPage()
   page.errors = []
   page.external = []
@@ -173,4 +174,19 @@ test('sin desbordamiento horizontal y menú móvil', async () => {
   await page.click('.menu summary')
   await page.click('.menu a[href="/boilers/"]')
   await page.waitForURL('**/boilers/')
+})
+
+test('aviso de cookies: aparece, se acepta y no vuelve', async () => {
+  for (const width of widths) {
+    const page = await open('/', { consent: true, viewport: { width, height: 700 } })
+    assert.ok(await page.isVisible('#consent'), String(width))
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+    await page.click('#consent-accept')
+    assert.ok(await page.isHidden('#consent'))
+    await page.reload()
+    assert.ok(await page.isHidden('#consent'))
+    await page.context().close()
+  }
+  const legal = await open('/terminos/', { consent: true })
+  assert.ok(await legal.isHidden('#consent'))
 })

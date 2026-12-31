@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css'
+import Consent from '../components/Consent.astro'
 import { site, wa } from '../config/site'
 import { activePages } from '../content/services'
 interface Props { title: string; description: string; crumb?: string; service?: string; noindex?: boolean }
@@ -73,7 +74,7 @@ const nav = [...activePages.map(s => [`/${s.slug}/`, s.name]), ['/negocios/', 'N
     <div class="wrap">
       <p><img src="/img/arevsa-logo.png" width="138" height="30" alt="AREVSA" loading="lazy" /></p>
       <p>{site.slogan}</p>
-      <nav aria-label="Pie de página">{nav.map(([href, name]) => <a href={href}>{name}</a>)}<a href="/cotizar/">Cotizador</a><a href="/privacidad/">Aviso de privacidad</a></nav>
+      <nav aria-label="Pie de página">{nav.map(([href, name]) => <a href={href}>{name}</a>)}<a href="/cotizar/">Cotizador</a><a href="/privacidad/">Aviso de privacidad</a><a href="/terminos/">Términos y condiciones</a></nav>
       <p>{site.city}, Nuevo León · <a href={`tel:+${site.whatsapp}`}>{site.phone}</a></p>
       <p>© 2026 AREVSA. Todos los derechos reservados.</p>
     </div>
@@ -81,6 +82,7 @@ const nav = [...activePages.map(s => [`/${s.slug}/`, s.name]), ['/negocios/', 'N
   <a class="float" href={wa('Hola AREVSA, quiero información sobre sus servicios.')} aria-label="Escríbenos por WhatsApp">
     <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2Zm5.600 14.2c-.2.600-1.200 1.100-1.700 1.200-.4.100-1 .100-1.600-.100-.4-.100-.9-.300-1.500-.600-2.700-1.200-4.500-3.900-4.600-4.100-.100-.200-1.100-1.400-1.100-2.700s.7-1.900.900-2.2c.2-.2.500-.300.700-.300h.500c.2 0 .400 0 .600.500l.800 1.900c.100.200.100.300 0 .500l-.400.500-.300.300c-.100.100-.2.300-.100.500.100.200.600 1 1.300 1.600.900.800 1.600 1 1.800 1.100.2.100.4.100.500-.100l.600-.700c.2-.2.300-.2.500-.100l1.800.900c.2.100.400.2.500.3.100.3.100.700-.100 1.200Z"/></svg>
   </a>
+  <Consent />
   <script>import '../scripts/site'</script>
 </body>
 </html>

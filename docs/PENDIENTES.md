@@ -6,7 +6,8 @@
 - [ ] Confirmar los servicios que sí se atienden, incluidos venta de equipos, lavadoras y refrigeradores.
 - [ ] Confirmar "Trabajo garantizado" y sus condiciones.
 - [ ] Aviso de privacidad publicado: completar razón social o nombre del responsable y domicilio, y pedir revisión legal.
-- [ ] Condiciones del servicio e identificación comercial.
+- [ ] Revisión legal de Términos y condiciones y del aviso de cookies.
+- [ ] Identificación comercial.
 - [ ] Activar Enforce HTTPS en Settings → Pages.
 - [ ] Reseñas verificables con permiso (`testimonials`).
 - [ ] Definir garantía, horario, formas de pago y pólizas (ver COMPETENCIA.md).
