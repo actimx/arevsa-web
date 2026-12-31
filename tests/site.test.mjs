@@ -74,7 +74,7 @@ test('SKU inicial, origen y campaña por página', async () => {
   ]) {
     const page = await open(path)
     assert.match(await page.textContent('#tag'), new RegExp(String(sku)), path)
-    assert.equal(await greeting(page), `Hola AREVSA, vengo de ${origin}.`)
+    assert.equal(await greeting(page), `Hola AREVSA, vengo ${`de ${origin}`.replace(/^de el /, 'del ')}.`)
     assert.deepEqual(page.errors, [], path)
   }
   const page = await open('/boilers/?utm_campaign=verano<script>')

@@ -1,6 +1,6 @@
 # Enlaces directos para WhatsApp
 
-Generado con `npm run enlaces` desde arevsa-shop@0a9af58. No editar a mano.
+Generado con `npm run enlaces` desde arevsa-shop@4edca0f. No editar a mano.
 Los precios no se copian aquí: se ven al abrir cada enlace.
 
 Parámetros admitidos: `s` (SKU) y `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`.
